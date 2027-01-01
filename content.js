@@ -322,7 +322,6 @@ window.SITE = {
         title: { th: 'ติดต่องาน', en: 'For Work' },
         items: [
           { label: 'Email',    value: 'Phuree11@gmail.com',   url: 'mailto:Phuree11@gmail.com' },
-          { label: 'Phone',    value: '+66 97 996 8141',      url: 'tel:+66979968141' },
           { label: 'LinkedIn', value: 'Phuree Sirikunchukit', url: 'https://www.linkedin.com/in/%E0%B8%A0%E0%B8%B9%E0%B8%A3%E0%B8%B5-%E0%B8%A8%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B8%E0%B8%A5%E0%B8%8A%E0%B8%B9%E0%B8%81%E0%B8%B4%E0%B8%88-205749341/' },
           { label: 'Itch.io',  value: 'phuree11.itch.io',     url: 'https://phuree11.itch.io/' }
         ]
