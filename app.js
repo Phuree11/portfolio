@@ -29,6 +29,11 @@
     document.documentElement.lang = lang;
     $$('[data-i18n]').forEach((el) => { el.textContent = ui(el.dataset.i18n); });
 
+    const full = S.profile.fullName || S.profile.name;
+    const [first, last] = full.split(' ');
+    $('#logo-name').textContent = last ? `${first} ${last[0]}.` : first;
+    $('#logo').setAttribute('aria-label', full);
+
     const sw = $('#langsw');
     sw.setAttribute('aria-checked', String(lang === 'th'));
     $$('.lt', sw).forEach((el) => el.classList.toggle('on', el.dataset.l === lang));
@@ -38,54 +43,107 @@
     else cvLink.hidden = true;
   }
 
-  /* ---------- Opening / About / Work / Contact pages ---------- */
-  function renderPages() {
-    $('#home-name').textContent = S.profile.fullName || S.profile.name;
+  const ext = (u) => (/^(mailto|tel):/i.test(u) ? '' : ' target="_blank" rel="noopener"');
+  const has = (v) => Boolean(t(v).trim());
+
+  /* ---------- Opening ----------
+     Project planets sit on the orbits around the name: a = angle (0 = right, 90 = down), r = orbit radius, s = size */
+  const SKY = [330, 560, 820];
+  const SLOTS = [
+    { a: 217, r: 560, s: 170 }, { a: 170, r: 820, s: 130 }, { a: -33, r: 560, s: 140 },
+    { a: 140, r: 560, s: 116 }, { a: 40, r: 560, s: 116 }, { a: 10, r: 820, s: 130 }
+  ];
+  const DOTS = [[330, -60, 24], [330, 118, 32], [560, 85, 22], [820, -28, 28]];
+
+  function renderHome() {
+    $('#home-name').innerHTML = (S.profile.fullName || S.profile.name).split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ');
     $('#home-role').textContent = t(S.profile.role);
-
-    $('#about-name').textContent = S.profile.name;
-    $('#about-role').textContent = t(S.profile.role);
-    $('#about-bio').innerHTML = S.about.bio.map((b) => `<p>${esc(t(b))}</p>`).join('');
-    $('#about-skills').innerHTML = S.about.skills.map((g) => `
-      <div class="a-group">
-        <h3>${esc(t(g.title))}</h3>
-        <ul${g.items.length > 6 ? ' class="two"' : ''}>${g.items.map((it) => `<li>${esc(t(it))}</li>`).join('')}</ul>
-      </div>`).join('');
-
-    const list = projects();
-    $('#project-grid').innerHTML = list.length ? list.map((p) => `
-      <a class="card" href="#p-${esc(p.id)}">
-        <span class="c-box">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}</span>
-        <span class="c-title">${esc(t(p.title))}</span>
-        <span class="c-role">${esc(t(p.role))}</span>
-      </a>`).join('') : `<p class="empty">${esc(ui('work.empty'))}</p>`;
-
-    const groups = (S.contact.groups || [{ title: S.ui.contact.title, items: S.contact.items || [] }])
-      .filter((g) => g.items && g.items.length);
-    $('#contact-groups').innerHTML = groups.map((g) => `
-      <div class="ct-group">
-        <h3 class="ct-title">${esc(t(g.title))}</h3>
-        <ul class="ct-list">${g.items.map((c) => `
-          <li>${c.url
-            ? `<a href="${esc(safeUrl(c.url))}"${/^(mailto|tel):/i.test(c.url) ? '' : ' target="_blank" rel="noopener"'}>
-                <span class="k">${esc(c.label)}</span><span class="v">${esc(c.value || '')}</span><span class="ar" aria-hidden="true">↗</span></a>`
-            : `<div class="row"><span class="k">${esc(c.label)}</span><span class="v">${esc(c.value || '')}</span><span class="ar"></span></div>`}
-          </li>`).join('')}
-        </ul>
-      </div>`).join('');
+    $('#home-tag').textContent = t(S.profile.tagline);
+    const at = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)].map((n) => n.toFixed(1));
+    $('#sky').innerHTML = SKY.map((r, i) => `<i class="o" style="--r:${r};--t:${110 + i * 70}s" aria-hidden="true">${
+      DOTS.filter((d) => d[0] === r).map(([, a, s]) => { const [x, y] = at(r, a); return `<b style="--x:${x};--y:${y};--s:${s}"></b>`; }).join('')
+    }</i>`).join('') + projects().slice(0, SLOTS.length).map((p, i) => {
+      const o = SLOTS[i], [x, y] = at(o.r, o.a);
+      return `<a class="planet p${i}" href="#p-${esc(p.id)}" style="--x:${x};--y:${y};--s:${o.s};--d:-${i * 1.7}s">
+        <span class="ball">${p.cover ? `<img src="${esc(p.cover)}" alt="" style="object-position:${esc(p.focus || '50% 50%')}">` : ''}</span>
+        <span class="pn">${esc(t(p.title))}</span></a>`;
+    }).join('');
   }
 
+  /* ---------- Work ---------- */
+  const shot = (src, lazy = true) => (src ? `<img src="${esc(src)}" alt=""${lazy ? ' loading="lazy"' : ''}>` : '');
+
+  function card(p) {
+    return `<a class="card" href="#p-${esc(p.id)}">
+      <span class="shot">${shot(p.card || p.cover)}</span>
+      <span class="c-title">${esc(t(p.title))}</span>
+      <span class="c-genre">${esc(t(p.genre))}</span>
+      <span class="c-role">${esc(t(p.role))}</span></a>`;
+  }
+
+  function renderWork() {
+    const list = projects(), tier = (k) => list.filter((p) => (p.tier || 'main') === k);
+    const jams = tier('jam');
+    $('#v-work').innerHTML = `<h1 class="sr">${esc(ui('work.title'))}</h1>` + (list.length ? '' : `<p class="empty">${esc(ui('work.empty'))}</p>`) +
+      tier('featured').map((p) => `<a class="feat" href="#p-${esc(p.id)}">
+        <span class="shot">${shot(p.card || p.cover, false)}</span>
+        <span class="f-txt">
+          <span class="muted">${esc([t(p.status), t(p.period)].filter(Boolean).join(' · '))}</span>
+          <span class="f-title">${esc(t(p.title))}</span>
+          <span class="f-genre">${esc(t(p.genre))}</span>
+          <span class="c-role">${esc(t(p.role))}</span>
+          <span class="f-did">${(p.did || []).map((d) => `<span>${esc(t(d))}</span>`).join('')}</span>
+          <span class="btn fill">${esc(ui('work.view'))}</span>
+        </span></a>`).join('') +
+      `<div class="grid two">${tier('main').map(card).join('')}</div>` +
+      (jams.length ? `<h2>${esc(ui('work.jams'))}</h2><div class="grid three">${jams.map(card).join('')}</div>` : '');
+  }
+
+  /* ---------- About ---------- */
+  function renderAbout() {
+    const skills = S.about.skills.map((k) => {
+      const used = (k.used || []).map((id) => projects().find((p) => p.id === id)).filter(Boolean);
+      return `<li><span class="s-name">${esc(t(k.name))}</span><span class="s-used">${
+        used.map((p) => `<a href="#p-${esc(p.id)}">${esc(t(p.title))}</a>`).join('')}</span></li>`;
+    }).join('');
+    $('#v-about').innerHTML = `
+      <div class="a-top">
+        <div><h1>${esc(S.profile.name)}</h1><p class="a-role">${esc(t(S.profile.role))}</p></div>
+        <div class="a-bio">${S.about.bio.map((b) => `<p>${esc(t(b))}</p>`).join('')}</div>
+      </div>
+      <h2>${esc(ui('about.skills'))}</h2>
+      <ul class="skills">${skills}</ul>
+      <div class="tools"><h2>${esc(ui('about.tools'))}</h2>${S.about.tools.map((g) => `
+        <div><h3>${esc(t(g.title))}</h3><ul>${g.items.map((i) => `<li>${esc(t(i))}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  }
+
+  /* ---------- Contact: first group = big email row + cards, other groups = plain lines ---------- */
+  function renderContact() {
+    const groups = S.contact.groups.filter((g) => g.items && g.items.length);
+    const [work, ...rest] = groups;
+    const items = work ? work.items : [];
+    const mail = items.find((c) => /^mailto:/i.test(c.url || ''));
+    const cell = (c, cls) => {
+      const body = `<span class="k">${esc(c.label)}</span><span class="v">${esc(c.value || '')}</span>`;
+      return c.url ? `<a class="${cls}" href="${esc(safeUrl(c.url))}"${ext(c.url)}>${body}</a>` : `<span class="${cls}">${body}</span>`;
+    };
+    $('#v-contact').innerHTML = `
+      <h1>${esc(ui('contact.title'))}</h1>
+      <p class="ct-lead">${esc(t(S.contact.lead))}</p>
+      ${mail ? `<a class="mail" href="${esc(safeUrl(mail.url))}"><span>${esc(mail.value)}</span><span class="btn fill">${esc(ui('contact.send'))}</span></a>` : ''}
+      <div class="ct-cards">${items.filter((c) => c !== mail).map((c) => cell(c, 'ct-card')).join('')}</div>
+      ${rest.map((g) => `<h2 class="ct-h">${esc(t(g.title))}</h2><div class="ct-row">${g.items.map((c) => cell(c, 'ct-line')).join('')}</div>`).join('')}`;
+  }
+
+  function renderPages() { renderHome(); renderWork(); renderAbout(); renderContact(); }
+
   /* ---------- space background ----------
-     Positions come from the Figma slides (1920 x 1080).
+     Positions come from the Figma slides (1920 x 1080). The opening page draws its own orbits (SKY above).
      ORBITS: c = orbit centre, r = radius, pages = which pages show it (shared orbits stay on screen between those pages)
        planet: a = start angle (degrees, 0 = right, 90 = down), s = size (0 = no body),
                ring = halo diameter, moons = [{ a, s }] small moons circling on the halo
      STARS: x, y = centre, s = size; they twinkle (fade in and out) slowly */
   const ORBITS = [
-    // opening
-    { c: [954.5, 539.5], r: 322.5, pages: 'home', planets: [{ a: -46.8, s: 33 }] },
-    { c: [954, 533],     r: 541,   pages: 'home', planets: [{ a: 117.5, s: 56, ring: 124, moons: [{ a: -89.5, s: 19 }] }, { a: -1.2, s: 22 }] },
-    { c: [960, 555],     r: 873,   pages: 'home', planets: [{ a: 197.4, s: 71 }] },
     // about + work (+ project page)
     { c: [17.5, 1028.5], r: 322.5, pages: 'about work detail', planets: [{ a: -28.5, s: 33 }] },
     { c: [1620.5, 176.5], r: 378.5, pages: 'about work detail', planets: [{ a: 114, s: 22 }] },
@@ -106,7 +164,7 @@
   ];
 
   const STARS = {
-    home:    [[413, 801, 48], [1244.5, 169.5, 31], [794.5, 398.5, 31], [1303, 646, 56], [1649, 1034, 44], [391, 132, 44], [128, 540, 44], [1851.5, 204.5, 37]],
+    home:    [[391, 330, 40], [1250, 320, 30], [1660, 300, 44], [330, 800, 34], [1560, 790, 40], [880, 960, 30]],
     about:   [[174, 527, 56], [949, 822, 44], [993, 505, 44], [1500, 127, 44], [1734, 612, 44], [1427.5, 1000.5, 57], [741, 163, 28]],
     'work detail': [[220.5, 711.5, 57], [628, 596, 42], [249, 93, 42], [1074, 144, 66], [1226, 565, 66], [819.5, 1027.5, 51], [1640.5, 800.5, 51]],
     contact: [[387.5, 838.5, 51], [128.5, 556.5, 65], [653.5, 268.5, 47], [1788.5, 439.5, 47], [1352.5, 124.5, 47], [1352.5, 896.5, 47], [1219.5, 557.5, 73], [960, 730, 58]]
@@ -151,66 +209,67 @@
   let current = null;   // id of the project being shown
   let mediaIdx = 0;     // which media item is in the big slot
 
-  function bigMedia(m) {
+  function bigMedia(m, alt) {
     if (!m) return '';
     if (m.type === 'youtube') return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.id)}" title="${esc(t(m.caption) || 'video')}" loading="lazy" allowfullscreen></iframe>`;
     if (m.type === 'video') return `<video src="${esc(m.src)}" controls muted playsinline preload="metadata"></video>`;
-    return `<img src="${esc(m.src)}" alt="${esc(t(m.caption))}">`;
+    return `<img src="${esc(m.src)}" alt="${esc(t(m.caption) || alt)}">`;
   }
 
   function renderDetail(p) {
     const list = mediaOf(p);
     if (mediaIdx >= list.length) mediaIdx = 0;
-    const main = list[mediaIdx];
-    const others = list.map((m, i) => [m, i]).filter(([, i]) => i !== mediaIdx);
+    const title = t(p.title);
 
-    const thumbs = others.map(([m, i]) => {
-      const label = isVideo(m) ? `▶ ${ui('detail.video')}` : ui('detail.phSmall');
-      return `<button type="button" class="tile sm" data-i="${i}" data-ph="${esc(label)}" aria-label="${esc(t(m.caption) || label)}">${isVideo(m) ? '' : `<img src="${esc(m.src)}" alt="" loading="lazy">`}</button>`;
-    }).join('') + Array.from({ length: list.length > 1 ? 0 : Math.max(0, 5 - others.length) },
-      () => `<span class="tile empty" data-ph="${esc(ui('detail.phSmall'))}"></span>`).join('');
+    const thumbs = list.length < 2 ? '' : `<div class="thumbs">${list.map((m, i) => {
+      const label = t(m.caption) || `${ui(isVideo(m) ? 'detail.video' : 'detail.image')} ${i + 1}`;
+      return `<button type="button" data-i="${i}" aria-label="${esc(label)}" aria-pressed="${i === mediaIdx}">${isVideo(m) ? '▶' : `<img src="${esc(m.src)}" alt="">`}</button>`;
+    }).join('')}</div>`;
 
-    const meta = [t(p.status), t(p.period)].filter(Boolean).map((v) => `<span>${esc(v)}</span>`).join('');
-    const paras = [].concat(p.description || []).map((d) => `<p>${esc(t(d))}</p>`).join('');
+    const gl = p.gameLink, label = esc((gl && t(gl.label)) || ui('detail.linkGame'));
+    const game = !gl ? '' : gl.url
+      ? `<a class="btn fill big" href="${esc(safeUrl(gl.url))}" target="_blank" rel="noopener">${label}</a>`
+      : `<span class="btn off big">${label}</span>`;
+    const links = (p.links || []).filter((l) => l.url);
+    const link = (l, cls) => `<a class="${cls}" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`;
+    const more = links.filter((l) => !l.primary);
+
+    const facts = ['role', 'status', 'period', 'team', 'engine'].filter((k) => has(p[k]))
+      .map((k) => `<div><dt>${esc(ui('detail.' + k))}</dt><dd>${esc(t(p[k]))}</dd></div>`).join('');
     const did = (p.did || []).map((d) => `<li>${esc(t(d))}</li>`).join('');
+    const paras = [].concat(p.description || []).map((d) => `<p>${esc(t(d))}</p>`).join('');
+    const decisions = (p.decisions || []).filter((d) => has(d.text)).map((d) => `
+      <div class="dec">${d.image ? `<span class="shot">${shot(d.image)}</span>` : ''}<h3>${esc(t(d.title))}</h3><p>${esc(t(d.text))}</p></div>`).join('');
 
-    const gl = p.gameLink;
-    const gameLabel = esc((gl && t(gl.label)) || ui('detail.linkGame'));
-    const game = !gl ? '' : (gl.url
-      ? `<a class="gl" href="${esc(safeUrl(gl.url))}" target="_blank" rel="noopener">${gameLabel}</a>`
-      : `<span class="gl off" aria-disabled="true">${gameLabel}</span>`);
-
-    const links = (p.links || []).filter((l) => l.url)
-      .map((l) => `<a class="lk" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join('');
+    const all = projects(), next = all[(all.indexOf(p) + 1) % all.length];
 
     $('#v-detail').innerHTML = `
-      <article class="proj">
-        <div class="d-media">
-          <div class="tile big" data-ph="${esc(ui('detail.phBig'))}">${bigMedia(main)}</div>
-          ${thumbs}
+      <div class="d-hero">${bigMedia(list[mediaIdx], title)}</div>
+      ${thumbs}
+      <div class="d-head">
+        <div><h1>${esc(title)}</h1><p class="d-lead">${esc(t(p.genre))}</p></div>
+        <div>
+          <div class="d-cta">${game}${links.filter((l) => l.primary).map((l) => link(l, 'btn big')).join('')}</div>
+          ${more.length ? `<p class="d-more"><span>${esc(ui('detail.files'))}</span>${more.map((l) => link(l, 'tl')).join('')}</p>` : ''}
         </div>
-        <h2 class="d-title">${esc(t(p.title))}</h2>
-        <div class="d-cols">
-          <div class="d-left">
-            <p class="d-meta">${meta}</p>
-            <div class="d-desc"><p class="lab">${esc(ui('detail.description'))}</p>${paras}</div>
-            ${game}
-          </div>
-          <div class="d-right">
-            <p class="d-role">${esc(t(p.role))}</p>
-            ${did ? `<ul class="d-did">${did}</ul>` : ''}
-            ${links ? `<div class="d-links">${links}</div>` : ''}
-          </div>
-        </div>
-      </article>`;
+      </div>
+      <dl class="facts">${facts}</dl>
+      <div class="d-cols">
+        ${did ? `<div><h2>${esc(ui('detail.did'))}</h2><ul class="d-did">${did}</ul></div>` : ''}
+        <div><h2>${esc(ui('detail.about'))}</h2>${paras}</div>
+      </div>
+      ${decisions ? `<h2 class="d-h">${esc(ui('detail.decisions'))}</h2><div class="grid three">${decisions}</div>` : ''}
+      ${next && next !== p ? `<a class="next" href="#p-${esc(next.id)}"><span class="shot">${shot(next.card || next.cover)}</span>
+        <span><span class="muted">${esc(ui('detail.next'))}</span><span class="n-title">${esc(t(next.title))}</span><span class="c-role">${esc(t(next.role))}</span></span></a>` : ''}`;
   }
 
   $('#v-detail').addEventListener('click', (e) => {
-    const th = e.target.closest('.tile.sm[data-i]');
-    if (!th || !current) return;
+    const th = e.target.closest('.thumbs button');
+    const p = th && S.projects.find((x) => x.id === current);
+    if (!p) return;
     mediaIdx = Number(th.dataset.i);
-    const p = S.projects.find((x) => x.id === current);
-    if (p) renderDetail(p);
+    $('.d-hero').innerHTML = bigMedia(mediaOf(p)[mediaIdx], t(p.title));
+    $$('.thumbs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === mediaIdx)));
   });
 
   /* ---------- routing: one screen at a time ----------
@@ -218,15 +277,24 @@
   const PAGES = ['about', 'work', 'contact'];
   const VIEWS = ['home', 'about', 'work', 'contact', 'detail'];
 
+  const scrolls = {};
+  let here = location.hash, back = true;
+  try { history.scrollRestoration = 'manual'; } catch (_) { /* ignore */ }
+  window.addEventListener('scroll', () => { if (location.hash === here) scrolls[here] = window.scrollY; }, { passive: true });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) back = false; });
+
   function show(view) {
+    here = location.hash;
     VIEWS.forEach((v) => { $(`#v-${v}`).hidden = v !== view; });
     document.body.dataset.view = view;
-    $('#nav-back').hidden = view !== 'detail';
-    $('#nav-back').classList.toggle('cur', view === 'detail');
-    $$('.nav a[data-v]').forEach((a) => a.classList.toggle('cur', a.dataset.v === view));
+    const cur = view === 'detail' ? 'work' : view;
+    $$('.nav a[data-v]').forEach((a) => {
+      if (a.dataset.v === cur) a.setAttribute('aria-current', view === 'detail' ? 'true' : 'page');
+      else a.removeAttribute('aria-current');
+    });
     setSpace(view);
-    $('#top').scrollTop = 0;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, back ? scrolls[location.hash] || 0 : 0);   // browser Back returns to where you were
+    back = true;
   }
 
   function updateTitle() {

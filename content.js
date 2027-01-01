@@ -31,27 +31,32 @@ window.SITE = {
         en: 'Hi, I’m a third-year Game Design student at CAMT, Chiang Mai University. Driven by a passion to craft games that players truly enjoy and stories I love to tell, I want to recreate that same spark of wonder I felt the very first time I stepped into the world of video games.'
       }
     ],
-    skills: [                                         // ✏️ กลุ่มทักษะ / เครื่องมือ (2 คอลัมน์)
-      {
-        title: { th: 'ทักษะ', en: 'Skills' },
-        items: [
-          { th: 'ออกแบบกลไกเกมและระบบ', en: 'Gameplay Mechanics & Systems Design' },
-          { th: 'เขียน Game Design Document', en: 'Game Design Document' },
-          { th: 'ออกแบบเรื่องเล่า (Narrative Design)', en: 'Narrative Design' },
-          { th: 'บาลานซ์เกมและระบบเศรษฐกิจ', en: 'Game Balancing & Economy' },
-          { th: 'จัดทำเอกสารและวางแผนงาน', en: 'Documentation & Planning' }
-        ]
-      },
-      {
-        title: { th: 'เครื่องมือ', en: 'Tools' },
-        items: ['Figma', 'Unity', 'Yarn Spinner', 'Canva', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe Lightroom', 'Docs']
-      }
+    /* ✏️ ทักษะ + ผลงานที่ใช้จริง: used = id ของผลงาน (เว้นว่างได้ = แสดงแค่ชื่อทักษะ) */
+    skills: [
+      { name: { th: 'ออกแบบกลไกเกมและระบบ', en: 'Gameplay Mechanics & Systems Design' },
+        used: ['bar-410', 'photo-project', 'somtum-anomaly', 'itim-for-mom', 'no-im-not-a-fox', 'autobahn'] },
+      { name: { th: 'ออกแบบเรื่องเล่า (Narrative Design)', en: 'Narrative Design' }, used: ['bar-410'] },
+      { name: { th: 'เขียน Game Design Document', en: 'Game Design Document' }, used: ['bar-410'] },
+      { name: { th: 'จัดทำเอกสารและวางแผนงาน', en: 'Documentation & Planning' }, used: ['bar-410'] },
+      { name: { th: 'เขียนโปรแกรมเกมเพลย์', en: 'Gameplay Programming' }, used: ['photo-project'] },
+      { name: { th: 'ออกแบบเสียง', en: 'Sound Design' },
+        used: ['photo-project', 'somtum-anomaly', 'itim-for-mom', 'no-im-not-a-fox', 'autobahn'] },
+      { name: { th: 'บาลานซ์เกมและระบบเศรษฐกิจ', en: 'Game Balancing & Economy' }, used: ['bar-410', 'somtum-anomaly'] }
+    ],
+    tools: [                                          // ✏️ เครื่องมือ แบ่งเป็นกลุ่ม
+      { title: { th: 'เอนจินและบทสนทนา', en: 'Engine & dialogue' }, items: ['Unity', 'Yarn Spinner'] },
+      { title: { th: 'ออกแบบและเอกสาร', en: 'Design & docs' }, items: ['Figma', 'Canva', 'Docs'] },
+      { title: { th: 'ภาพและวิดีโอ', en: 'Art & video' }, items: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe Lightroom'] }
     ]
   },
 
   /* ---------- ผลงาน / Projects ----------
-     การ์ดหน้า Work ใช้: cover (รูปปก), title, role
-     หน้าผลงาน (กดเข้าไป) ใช้: media/cover → title → status + period → role → description → did → gameLink + links
+     tier  : 'featured' = ชิ้นเด่นบนสุด | 'main' = การ์ดใหญ่ | 'jam' = กลุ่ม Game jams
+     card  : รูปบนการ์ดหน้า Work (ไม่ใส่ = ใช้ cover)
+     cover : รูปในดาวเคราะห์หน้าเปิด, focus = จุดที่ให้อยู่กลางดาว (ซ้าย-ขวา บน-ล่าง)
+     genre : คำโปรยสั้นๆ 1-2 ประโยค (การ์ด + หัวหน้าผลงาน)
+     หน้าเปิดแสดง 6 ชิ้นแรก (มือถือ 3 ชิ้นแรก)
+     links : ใส่ primary: true = ปุ่มใหญ่ข้างปุ่มเล่นเกม ที่เหลืออยู่ในบรรทัด "ไฟล์อื่นๆ"
 
      รูป: ใส่ไฟล์ในโฟลเดอร์ images/ ให้ชื่อตรงกับ cover (ยังไม่มีไฟล์ = ขึ้นกรอบว่าง)
      media: { type:'image', src:'images/x.jpg' } | { type:'youtube', id:'VIDEO_ID' } | { type:'video', src:'images/clip.mp4' }
@@ -61,9 +66,35 @@ window.SITE = {
       id: 'bar-410',                                  // ใช้ในลิงก์ เช่น  .../#p-bar-410
       title: { th: 'Bar 410', en: 'Bar 410' },
       role: { th: 'เกมดีไซเนอร์ / นักเขียน', en: 'Game Designer / Writer' },
-      status: { th: 'กำลังพัฒนา', en: 'Ongoing' },
-      period: { th: '2025–ปัจจุบัน', en: '2025–Now' },
+      status: { th: 'พักการพัฒนา', en: 'On hold' },
+      period: { th: 'เริ่มปี 2025', en: 'Started 2025' },
       cover: 'images/bar-410-cover.webp',
+      tier: 'featured',
+      card: 'images/bar-410-1.webp',
+      focus: '50% 25%',
+      genre: {
+        th: 'เกมเล่าเรื่องแบบ point-and-click บรรยากาศสบายๆ คุณคือบาร์เทนเดอร์มือใหม่ที่มาเปิดร้านในเมืองชนบทเงียบสงบ',
+        en: 'A cozy point-and-click narrative sim about a new bartender opening shop in a quiet rural town.'
+      },
+      team: { th: '5 คน', en: '5 people' },          // ✏️ (ว่าง = ไม่แสดง)
+      engine: 'Unity',                                // ✏️  (ว่าง = ไม่แสดง)
+      decisions: [                                    // ✏️ เหตุผลการออกแบบ: เติม text แล้วหัวข้อนั้นจะขึ้นบนเว็บเอง (ว่าง = ไม่แสดง)
+        { image: 'images/bar-410-2.webp', title: { th: 'บทสนทนา', en: 'Dialogue' },
+          text: {
+            th: 'บาร์เทนเดอร์ไม่มีภูมิหลังหรือบุคลิกตายตัว ผู้เล่นสร้างเองผ่านโทนตอบ 4 แบบ คือ Emotional, Logical, Casual และ Professional คำตอบเปลี่ยนบทสนทนาตรงนั้น แต่ไม่เปลี่ยนโครงเรื่อง ผู้เล่นจึงตอบตามนิสัยตัวเองได้โดยไม่ต้องกลัวเลือกผิด',
+            en: 'The bartender has no fixed past or personality. Players shape one through four reply tones: Emotional, Logical, Casual and Professional. Replies change the conversation in the moment, not the main story, so players can answer as themselves without fear of a wrong choice.'
+          } },
+        { image: 'images/bar-410-3.webp', title: { th: 'การผสมเครื่องดื่ม', en: 'Mixing drinks' },
+          text: {
+            th: 'ลูกค้าบางคนสั่งตรงๆ บางคนบอกแค่ความรู้สึก ผู้เล่นต้องฟังแล้วเลือกว่าจะชงอะไร ผลของแก้วนั้นย้อนกลับไปกำหนดบทสนทนาและความสัมพันธ์ การชงจึงเป็นส่วนหนึ่งของการเล่าเรื่อง ไม่ใช่มินิเกมที่แยกออกมา',
+            en: 'Some customers name a drink; others only describe a feeling. Players listen, then decide what to make, and the result shapes the conversation and the relationship. Mixing becomes part of the storytelling, not a separate minigame.'
+          } },
+        { image: 'images/bar-410-4.webp', title: { th: 'การตัดสินแก้ว', en: 'Judging a drink' },
+          text: {
+            th: 'แต่ละแก้วได้ผล Perfect, Acceptable หรือ Fail ใส่ส่วนผสมผิดไม่เกิน 2 ส่วนยังผ่าน ส่วนแก้วและของตกแต่งไม่มีผลต่อคะแนน เพื่อให้เกมยังผ่อนคลาย และผู้เล่นแต่งแก้วได้ตามใจ',
+            en: 'Each drink is rated Perfect, Acceptable or Fail. Up to two wrong parts still pass, and glass and garnish never affect the score, which keeps the game relaxed and leaves decoration up to the player.'
+          } }
+      ],
       media: [
         { type: 'image', src: 'images/bar-410-1.webp' },
         { type: 'image', src: 'images/bar-410-2.webp' },
@@ -81,9 +112,9 @@ window.SITE = {
         { th: 'ออกแบบเรื่องเล่า', en: 'Narrative Design' },
         { th: 'บริหารโปรเจกต์และพิตช์งาน', en: 'Project Management & Pitching' }
       ],
-      gameLink: { url: 'https://phuree11.itch.io/project-bar-410' },
+      gameLink: { url: 'https://phuree11.itch.io/project-bar-410', label: { th: 'ดาวน์โหลดบน itch.io', en: 'Download on itch.io' } },
       links: [
-        { label: 'GDD',            url: 'https://app.notion.com/p/Bar-410-Game-Design-Document-3ebbecb3f0648012bf61e84d90ccebc9?source=copy_link' },
+        { label: { th: 'อ่าน GDD', en: 'Read the GDD' }, primary: true, url: 'https://app.notion.com/p/Bar-410-Game-Design-Document-3ebbecb3f0648012bf61e84d90ccebc9?source=copy_link' },
         { label: 'Sheet',          url: 'https://docs.google.com/spreadsheets/d/1CCscgwxqSdEsZWyBZFZdHA0tSppedTwJfxKvU2vkthU/edit?usp=sharing' },
         { label: 'Figma Board',    url: 'https://www.figma.com/board/Y1cde8wBC0Sa3JujJFsggZ/Project-Cocktails?node-id=0-1&p=f&t=oTZvQ8UMeoYZ8Sku-0' },
         { label: 'Figma Design',   url: 'https://www.figma.com/design/w3rLXX1m0Vauw6uJx1GATK/Cocktails-is-a-game?node-id=0-1&p=f&t=YdphXCMmvWRWUG2K-0' }
@@ -92,11 +123,20 @@ window.SITE = {
 
     {
       id: 'photo-project',
-      title: { th: 'Photo Project', en: 'Photo Project' },
+      title: { th: 'Vista: A Forest Wanderer', en: 'Vista: A Forest Wanderer' },
       role: { th: 'เกมดีไซเนอร์ / โปรแกรมเมอร์', en: 'Game Designer / Programmer' },
       status: { th: 'กำลังพัฒนา', en: 'Ongoing' },
       period: { th: '2026–ปัจจุบัน', en: '2026–Now' },
+      team: { th: '4 คน', en: '4 people' },
+      engine: 'Unity',
       cover: 'images/photo-project-cover.webp',
+      tier: 'main',
+      card: 'images/photo-project-1.webp',
+      focus: '50% 50%',
+      genre: {
+        th: 'เกมสำรวจและถ่ายภาพสัตว์มุมมองบุคคลที่สาม ค่อยๆ ลอบเข้าใกล้โดยไม่ให้มันตกใจ',
+        en: 'Third-person creature photography. Sneak close without startling the wildlife.'
+      },
       media: [
         { type: 'image', src: 'images/photo-project-1.webp' },
         { type: 'image', src: 'images/photo-project-2.webp' },
@@ -124,10 +164,18 @@ window.SITE = {
     {
       id: 'somtum-anomaly',
       title: { th: 'Somtum Anomaly', en: 'Somtum Anomaly' },
-      role: { th: 'ออกแบบเกม / ออกแบบเสียง', en: 'Game Design / Sound Design' },
+      role: { th: 'เกมดีไซเนอร์ / ซาวด์ดีไซเนอร์', en: 'Game Designer / Sound Designer' },
       status: { th: 'เสร็จแล้ว', en: 'Done' },
       period: { th: '2026', en: '2026' },
+      team: { th: '5 คน', en: '5 people' },
       cover: 'images/somtum-anomaly-cover.webp',
+      tier: 'main',
+      card: 'images/somtum-anomaly-cover.webp',
+      focus: '50% 50%',
+      genre: {
+        th: 'เกมสยองขวัญแนวจับผิดสิ่งผิดปกติ ในร้านส้มตำริมทาง',
+        en: 'Observation horror set in a Thai street food stall.'
+      },
       media: [
         { type: 'image', src: 'images/somtum-anomaly-1.webp' },
         { type: 'image', src: 'images/somtum-anomaly-2.webp' },
@@ -155,10 +203,18 @@ window.SITE = {
     {
       id: 'itim-for-mom',
       title: { th: 'ITIM FOR MOM', en: 'ITIM FOR MOM' },
-      role: { th: 'ออกแบบเกม / ออกแบบเสียง', en: 'Game Design / Sound Design' },
+      role: { th: 'เกมดีไซเนอร์ / ซาวด์ดีไซเนอร์', en: 'Game Designer / Sound Designer' },
       status: { th: 'เสร็จแล้ว', en: 'Done' },
       period: { th: '2026 · Thailand Summer Jam 2026', en: '2026 · Thailand Summer Jam 2026' },
       cover: 'images/itim-for-mom-cover.webp',
+      engine: 'Unity',
+      tier: 'jam',
+      card: 'images/itim-for-mom-5.webp',
+      focus: '85% 50%',
+      genre: {
+        th: 'เกมแพลตฟอร์ม 2D สายฮา รีบเอาไอศกรีมไปให้แม่ก่อนละลาย',
+        en: 'Comedic 2D platformer. Get the ice cream to Mom before it melts.'
+      },
       media: [
         { type: 'image', src: 'images/itim-for-mom-1.webp' },
         { type: 'image', src: 'images/itim-for-mom-2.webp' },
@@ -177,7 +233,7 @@ window.SITE = {
         { th: 'ออกแบบด่าน', en: 'Map Design' },
         { th: 'ออกแบบเสียง', en: 'Sound Design' }
       ],
-      gameLink: { url: 'https://dxrksom.itch.io/itim-for-mom' },
+      gameLink: { url: 'https://dxrksom.itch.io/itim-for-mom', label: { th: 'เล่นบน itch.io', en: 'Play on itch.io' } },
       links: [
         { label: 'Figma Design', url: 'https://www.figma.com/design/Kvo2zC1PJi1VDp4gXmeOYb/SUMMER-GAMEJAM-2026?node-id=0-1&t=Dv0RltRFuV9nRZqT-1' }
       ]
@@ -186,10 +242,18 @@ window.SITE = {
     {
       id: 'no-im-not-a-fox',
       title: { th: 'No, I’m Not A Fox', en: 'No, I’m Not A Fox' },
-      role: { th: 'ออกแบบเกม / ออกแบบเสียง', en: 'Game Design / Sound Design' },
+      role: { th: 'เกมดีไซเนอร์ / ซาวด์ดีไซเนอร์', en: 'Game Designer / Sound Designer' },
       status: { th: 'เสร็จแล้ว', en: 'Done' },
       period: { th: '2026 · Global Game Jam 2026 Chiang Mai', en: '2026 · Global Game Jam 2026 Chiang Mai' },
       cover: 'images/no-im-not-a-fox-cover.webp',
+      engine: 'Unity',
+      tier: 'jam',
+      card: 'images/no-im-not-a-fox-3.webp',
+      focus: '40% 50%',
+      genre: {
+        th: 'เกมสยองขวัญแบบ point-and-click จับให้ได้ว่าลูกค้าคนไหนคือจิ้งจอกแปลงกาย',
+        en: 'Point-and-click horror. Spot which customers are foxes in disguise.'
+      },
       media: [
         { type: 'image', src: 'images/no-im-not-a-fox-1.webp' },
         { type: 'image', src: 'images/no-im-not-a-fox-2.webp' },
@@ -206,7 +270,7 @@ window.SITE = {
         { th: 'ออกแบบเกมเพลย์', en: 'Gameplay Design' },
         { th: 'ออกแบบเสียง', en: 'Sound Design' }
       ],
-      gameLink: { url: 'https://dxrksom.itch.io/no-im-not-a-fox' },
+      gameLink: { url: 'https://dxrksom.itch.io/no-im-not-a-fox', label: { th: 'เล่นบน itch.io', en: 'Play on itch.io' } },
       links: [
         { label: 'Canva Design', url: 'https://canva.link/bdllzc62o443m9v' }
       ]
@@ -215,10 +279,18 @@ window.SITE = {
     {
       id: 'autobahn',
       title: { th: 'Autobahn', en: 'Autobahn' },
-      role: { th: 'ออกแบบเกม / ออกแบบเสียง', en: 'Game Design / Sound Design' },
+      role: { th: 'เกมดีไซเนอร์ / ซาวด์ดีไซเนอร์', en: 'Game Designer / Sound Designer' },
       status: { th: 'เสร็จแล้ว', en: 'Done' },
       period: { th: '2025 · Thailand Summer Jam 2025', en: '2025 · Thailand Summer Jam 2025' },
       cover: 'images/autobahn-cover.webp',
+      engine: 'Unity',
+      tier: 'jam',
+      card: 'images/autobahn-4.webp',
+      focus: '55% 60%',
+      genre: {
+        th: 'เกมพัซเซิล 2D สายฮา เป็นช่างที่ต้องคอยซ่อมรถตลอดทริป',
+        en: 'Comedic 2D puzzle sim. You are the mechanic on a road trip.'
+      },
       media: [
         { type: 'image', src: 'images/autobahn-1.webp' },
         { type: 'image', src: 'images/autobahn-2.webp' },
@@ -235,7 +307,7 @@ window.SITE = {
         { th: 'ออกแบบเกมเพลย์', en: 'Gameplay Design' },
         { th: 'ออกแบบเสียง', en: 'Sound Design' }
       ],
-      gameLink: { url: 'https://dxrksom.itch.io/autobahn' },
+      gameLink: { url: 'https://dxrksom.itch.io/autobahn', label: { th: 'เล่นบน itch.io', en: 'Play on itch.io' } },
       links: []
     }
   ],
@@ -244,7 +316,8 @@ window.SITE = {
      แต่ละกลุ่ม = หัวข้อ + แถว (ไม่มีแถว = ไม่แสดงกลุ่ม)
      แถว: { label: 'ชื่อช่องทาง', value: 'ข้อความที่โชว์', url: 'ลิงก์' }  — ไม่ใส่ url = แถวธรรมดา กดไม่ได้ */
   contact: {
-    groups: [
+    lead: { th: 'เรื่องงาน ติดต่อทางอีเมลสะดวกที่สุด', en: 'Email is the best way to reach me about work.' },   // ✏️
+    groups: [                                         // อีเมลในกลุ่มแรกจะเป็นแถวใหญ่บนสุด
       {
         title: { th: 'ติดต่องาน', en: 'For Work' },
         items: [
@@ -267,18 +340,25 @@ window.SITE = {
 
   /* ---------- ข้อความเมนู/ปุ่ม (ปกติไม่ต้องแก้) ---------- */
   ui: {
-    nav:    { about: { th: 'เกี่ยวกับ', en: 'About' }, work: { th: 'ผลงาน', en: 'Work' }, contact: { th: 'ติดต่อ', en: 'Contact' }, back: { th: 'ย้อนกลับ', en: 'Back' } },
+    nav:    { about: { th: 'เกี่ยวกับ', en: 'About' }, work: { th: 'ผลงาน', en: 'Work' }, contact: { th: 'ติดต่อ', en: 'Contact' } },
     hero:   { viewWork: { th: 'ดูผลงาน', en: 'View work' }, contactMe: { th: 'ติดต่อ', en: 'Get in touch' } },
-    work:   { title: { th: 'ผลงาน', en: 'Work' }, empty: { th: 'ยังไม่มีผลงาน', en: 'No projects yet' } },
-    about:  { title: { th: 'เกี่ยวกับ', en: 'About' } },
-    contact:{ title: { th: 'ติดต่อ', en: 'Contact' } },
+    work:   { title: { th: 'ผลงาน', en: 'Work' }, empty: { th: 'ยังไม่มีผลงาน', en: 'No projects yet' }, jams: { th: 'เกมแจม', en: 'Game jams' }, view: { th: 'ดูผลงานนี้', en: 'View project' } },
+    about:  { skills: { th: 'ทักษะ และผลงานที่ได้ใช้', en: 'Skills, and where I used them' }, tools: { th: 'เครื่องมือ', en: 'Tools' } },
+    contact:{ title: { th: 'ติดต่อ', en: 'Get in touch' }, send: { th: 'ส่งอีเมล', en: 'Send email' } },
     detail: {
-      description: { th: 'รายละเอียด', en: 'Description' },
-      linkGame:    { th: 'ลิงก์เกม', en: 'Link Game' },
-      phBig:       { th: 'รูป/วิดีโอ', en: 'Image / Video' },
-      phSmall:     { th: 'รูป', en: 'Image' },
-      video:       { th: 'วิดีโอ', en: 'Video' }
-    },
-    footer: { top: { th: 'กลับขึ้นบน ↑', en: 'Back to top ↑' } }
+      role:      { th: 'บทบาท', en: 'Role' },
+      status:    { th: 'สถานะ', en: 'Status' },
+      period:    { th: 'ช่วงเวลา', en: 'Period' },
+      team:      { th: 'ทีม', en: 'Team' },
+      engine:    { th: 'เอนจิน', en: 'Engine' },
+      did:       { th: 'สิ่งที่ผมทำ', en: 'What I did' },
+      about:     { th: 'เกี่ยวกับเกม', en: 'About the game' },
+      decisions: { th: 'เหตุผลการออกแบบ', en: 'Design decisions' },
+      files:     { th: 'ไฟล์อื่นๆ', en: 'More files' },
+      next:      { th: 'ผลงานถัดไป', en: 'Next project' },
+      linkGame:  { th: 'เล่นเกม', en: 'Play the game' },
+      image:     { th: 'รูป', en: 'Image' },
+      video:     { th: 'วิดีโอ', en: 'Video' }
+    }
   }
 };

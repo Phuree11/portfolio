@@ -8,63 +8,56 @@
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Phuree Sirikunchukit — Game Designer">
   <meta property="og:description" content="Game designer portfolio — narrative, characters, dialogue and systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://phuree11.github.io/portfolio/">
+  <meta property="og:image" content="https://phuree11.github.io/portfolio/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23959595' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='8.5' r='4' fill='%236ba8dd'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/righteous-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <!-- Prompt (body text). Loads in the background; offline the site falls back to the system font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <!-- space background: each page has its own set of orbits; app.js draws them and fades between pages -->
   <div class="space" id="space" aria-hidden="true"></div>
 
   <header class="top">
+    <a class="logo" id="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle class="p" cx="24" cy="8.5" r="4.5"/></svg>
+      <span id="logo-name"></span>
+    </a>
     <nav class="nav" aria-label="Main">
-      <a class="nb" href="#about" data-v="about" data-i18n="nav.about"></a>
-      <a class="nb" href="#work" data-v="work" data-i18n="nav.work"></a>
-      <a class="nb" href="#contact" data-v="contact" data-i18n="nav.contact"></a>
-      <a class="nb" id="nav-cv" href="#" target="_blank" rel="noopener" hidden></a>
-      <a class="nb" id="nav-back" href="#work" data-i18n="nav.back" hidden></a>
+      <a href="#work" data-v="work" data-i18n="nav.work"></a>
+      <a href="#about" data-v="about" data-i18n="nav.about"></a>
+      <a href="#contact" data-v="contact" data-i18n="nav.contact"></a>
+      <a id="nav-cv" href="#" target="_blank" rel="noopener" hidden></a>
     </nav>
     <button type="button" class="langsw" id="langsw" role="switch" aria-checked="false" aria-label="Language: EN / TH">
-      <span class="lt" data-l="en">EN</span>
-      <span class="track" aria-hidden="true"><i></i></span>
-      <span class="lt" data-l="th">TH</span>
+      <span class="lt" data-l="en">EN</span><span class="sl" aria-hidden="true">/</span><span class="lt" data-l="th">TH</span>
     </button>
   </header>
 
+  <!-- app.js fills each view from content.js -->
   <main id="top">
-    <!-- ============ OPENING ============ -->
     <section class="view" id="v-home">
-      <h1 class="hello">
-        <span class="hello-name" id="home-name"></span>
-        <span class="hello-role" id="home-role"></span>
-      </h1>
+      <div class="sky" id="sky"></div>
+      <div class="hero">
+        <h1><span class="h-name" id="home-name"></span> <span class="h-role" id="home-role"></span></h1>
+        <p class="h-tag" id="home-tag"></p>
+      </div>
+      <div class="h-cta">
+        <a class="btn fill" href="#work" data-i18n="hero.viewWork"></a>
+        <a class="btn" href="#contact" data-i18n="hero.contactMe"></a>
+      </div>
     </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="view" id="v-about" hidden>
-      <h2 class="a-name" id="about-name"></h2>
-      <p class="a-role" id="about-role"></p>
-      <div class="a-bio" id="about-bio"></div>
-      <div class="a-cols" id="about-skills"></div>
-    </section>
-
-    <!-- ============ WORK ============ -->
-    <section class="view" id="v-work" hidden>
-      <h2 class="sr" data-i18n="work.title"></h2>
-      <div class="grid" id="project-grid"></div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="view" id="v-contact" hidden>
-      <h2 class="sr" data-i18n="contact.title"></h2>
-      <div id="contact-groups"></div>
-    </section>
-
-    <!-- ============ PROJECT PAGE (not redesigned yet) ============ -->
+    <section class="view" id="v-about" hidden></section>
+    <section class="view" id="v-work" hidden></section>
+    <section class="view" id="v-contact" hidden></section>
     <section class="view" id="v-detail" hidden></section>
   </main>
 
-  <script src="content.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="content.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
